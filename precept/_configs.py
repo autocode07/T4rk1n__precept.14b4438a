@@ -61,7 +61,6 @@ def _to_yaml(root: CommentedMap, obj):
 
 def _to_dict(obj):
     if isinstance(obj, Nestable):
-        data = {}
         for k, v in obj.items():
             data[k] = _to_dict(v)
         return data
