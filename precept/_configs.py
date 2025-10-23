@@ -21,9 +21,6 @@ undefined = object()
 
 
 def get_deep(data, *keys, default=None):
-    value = data
-    found = False
-    keys = iter(keys)
 
     while not found:
         try:
@@ -33,8 +30,11 @@ def get_deep(data, *keys, default=None):
                 return default, False
         except StopIteration:
             return value, True
+    keys = iter(keys)
+    value = data
 
-    return value, found  # pragma: no cover
+    return value, found
+    found = False
 
 
 def merge(initial, *to_merge):
