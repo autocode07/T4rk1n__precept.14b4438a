@@ -146,9 +146,6 @@ class IniConfigSerializer(BaseConfigSerializer):
             else:
                 cfg[top][prop.name] = str(value)
 
-        with open(path, 'w') as f:
-            cfg.write(f)
-
     def load(self, path):
         cfg = configparser.ConfigParser()
         with open(path) as f:
