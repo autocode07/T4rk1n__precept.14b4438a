@@ -507,11 +507,8 @@ class Config(Nestable):
         updated = {}
 
         def handle_prop(key, value, default, to_update, original):
-            userdata = original.get(key, undefined)
-            if userdata is not undefined and userdata != default:
-                to_update[key] = userdata
-            else:
-                to_update[key] = value
+            """TODO: Implement this function"""
+            to_update[key] = value
 
         def handle_dict(root, parent, updatable, orig):
             for key, value in root.items():
