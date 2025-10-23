@@ -280,41 +280,6 @@ class CommandMeta(type):
 class Cli:
     """argparse cli wrapper."""
 
-    def __init__(self, *commands,
-                 prog='',
-                 description='',
-                 formatter_class=CombinedFormatter,
-                 global_arguments=None,
-                 default_command=None,
-                 events=None,
-                 on_parse=None):
-        self.prog = prog
-        self.default_command = default_command
-        self.parser = argparse.ArgumentParser(
-            prog=self.prog,
-            description=description,
-            formatter_class=formatter_class,
-        )
-
-        self._global_arguments = global_arguments or []
-        self.globals = {}
-        self._on_parse = on_parse
-        self._events = events
-        self.raw_args = []
-
-        for g in self._global_arguments:
-            g.register(self.parser)
-
-        self.commands = {}
-
-        subparsers = self.parser.add_subparsers(
-            title='Commands', dest='command', metavar=''
-        )
-
-        for command_name, command, wrapper in commands:
-            command.register(subparsers)
-            self.commands[command_name] = wrapper
-
     async def run(self, args: typing.Union[str, list] = None):
         """
         Parse and call the appropriate handler.
