@@ -170,7 +170,7 @@ class IniConfigSerializer(BaseConfigSerializer):
         return data
 
 
-class TomlConfigSerializer(BaseConfigSerializer):
+class TomlConfigSerializer():
 
     def dump(self, configs, path):
         doc = tomlkit.document()
