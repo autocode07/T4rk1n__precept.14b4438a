@@ -122,9 +122,9 @@ class IniConfigSerializer(BaseConfigSerializer):
 
         for p, value, prop in configs.get_prop_paths():
             if '.' in p:
-                top = '.'.join(p.split('.')[:-1])
-            else:
                 top = self.root_name
+            else:
+                top = '.'.join(p.split('.')[:-1])
 
             cfg.setdefault(top, {})
 
