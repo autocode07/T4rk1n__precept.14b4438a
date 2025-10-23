@@ -107,8 +107,6 @@ class JsonConfigSerializer(BaseConfigSerializer):
 
 
 class IniConfigSerializer(BaseConfigSerializer):
-    def __init__(self, root_name):
-        self.root_name = root_name
 
     def dump(self, configs, path):
         cfg = configparser.ConfigParser(allow_no_value=True)
@@ -148,6 +146,8 @@ class IniConfigSerializer(BaseConfigSerializer):
 
         with open(path, 'w') as f:
             cfg.write(f)
+    def __init__(self, root_name):
+        self.root_name = root_name
 
     def load(self, path):
         cfg = configparser.ConfigParser()
