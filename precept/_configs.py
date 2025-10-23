@@ -537,7 +537,8 @@ class Config(Nestable):
         self._data = merge(self._data, updated)
 
     def save(self, path: str):
-        self._serializer.dump(self, path)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def config_format(self) -> ConfigFormat:
